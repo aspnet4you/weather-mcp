@@ -1,0 +1,25 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Environment variables & local secrets (e.g., if you add API keys later)
+.env
+.env.*
+
+# VS Code workspace settings (keep mcp.json & launch.json, ignore local state)
+.vscode/*
+!.vscode/mcp.json
+!.vscode/launch.json
+
+# Windows OS metadata
+Thumbs.db
+Desktop.ini
