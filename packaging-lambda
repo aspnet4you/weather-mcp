@@ -1,0 +1,15 @@
+mkdir -p ~/weather-lambda/package
+cp ~/weather.py ~/weather-lambda/package/
+
+# Install Linux-compatible wheels into the package folder
+pip install \
+  --platform manylinux2014_x86_64 \
+  --target ~/weather-lambda/package \
+  --implementation cp \
+  --python-version 3.13 \
+  --only-binary=:all: \
+  "mcp>=2,<3" httpx mangum
+
+# Zip the contents at the root level (not the parent folder)
+cd ~/weather-lambda/package
+zip -r ~/weather-lambda.zip .
