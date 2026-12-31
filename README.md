@@ -70,15 +70,16 @@ Create `.vscode/mcp.json` to run the MCP server locally via `stdio` (or point to
 ```json
 {
   "servers": {
-    "weather-mcp-local": {
+    "local-weather": {
       "type": "stdio",
-      "command": "\${workspaceFolder}/.venv/Scripts/python.exe",
-      "args": ["weather.py"],
-      "env": {
-        "ENTRA_TENANT_ID": "YOUR_ENTRA_TENANT_ID",
-        "ENTRA_AUDIENCE": "YOUR_ENTRA_AUDIENCE",
-        "ALLOWED_HOSTS": "localhost,127.0.0.1"
-      }
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}\\weather.py"
+      ]
+    },
+    "lambda-weather": {
+      "type": "http",
+      "url": "https://your_lambda_id.lambda-url.your_aws_region.on.aws/mcp"
     }
   }
 }
